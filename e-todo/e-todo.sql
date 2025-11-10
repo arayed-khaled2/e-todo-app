@@ -20,4 +20,4 @@ CREATE TABLE todo (
     status ENUM('not started', 'todo', 'in progress', 'done') DEFAULT 'not started',
     user_id INT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES user(id)
-);          
+);
