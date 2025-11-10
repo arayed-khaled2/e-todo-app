@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PLANIFY - Connexion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>PLANIFY</h1>
+
+    <section id="loginSection">
+        <h2>Connexion</h2>
+        <form id="loginForm">
+            <input type="email" id="loginEmail" placeholder="Email" required>
+            <input type="password" id="loginPassword" placeholder="Mot de passe" required>
+            <button type="submit">Se connecter</button>
+        </form>
+        <p>Pas encore de compte ?
+            <button id="showRegisterBtn" type="button">S'inscrire</button>
+        </p>
+    </section>
+
+    <section id="registerSection" style="display:none;">
+        <h2>Inscription</h2>
+        <form id="registerForm">
+            <input type="text" id="registerFirstname" placeholder="Prénom" required>
+            <input type="text" id="registerName" placeholder="Nom" required>
+            <input type="email" id="registerEmail" placeholder="Email" required>
+            <input type="password" id="registerPassword" placeholder="Mot de passe" required>
+            <button type="submit">Créer un compte</button>
+        </form>
+        <p>Déjà inscrit ?
+            <button id="showLoginBtn" type="button">Se connecter</button>
+        </p>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f8e1e7;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    min-height: 100vh;
+}
+
+h1 {
+    margin-top: 40px;
+    font-size: 40px;
+    color: #1a2a3a;
+    font-weight: 600;
+}
+
+section {
+    background: #fff;
+    padding: 30px;
+    margin: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    width: 320px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    margin: 10px 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fafafa;
+    color: #333;
+    font-family: inherit;
+}
+
+input:focus {
+    outline: none;
+    border-color: #e48aa7;
+    box-shadow: 0 0 6px rgba(228, 138, 167, 0.3);
+}
+
+button {
+    margin-top: 12px;
+    padding: 12px;
+    background: #e48aa7;
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+    background: #b05c77;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 12px rgba(176, 92, 119, 0.3);
+}
+
+p {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+    text-align: center;
+}
