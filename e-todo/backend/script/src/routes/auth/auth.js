@@ -1,21 +1,32 @@
-import jwt from 'jsonwebtoken';
-import dotenv from 'dotenv';
+import express from "express";
+import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
 
 dotenv.config();
 
-export default function auth(req, res, next) {
-  const authHeader = req.header('Authorization');
-  const token = authHeader?.split(' ')[1];
+const router = express.Router();
 
-  if (!token) {
-    return res.status(401).json({ msg: 'Aucun token, accès refusé.' });
-  }
 
-  try {
-    const decoded = jwt.verify(token, process.env.SECRET);
-    req.user = decoded.user;
-    next();
-  } catch (err) {
-    return res.status(401).json({ msg: 'Token invalide.' });
-  }
-}
+router.post("/register", async (req, res) => {
+  const { firstname, name, email, password } = req.body;
+
+
+  res.json({ msg: "Utilisateur créé avec succès" });
+});
+
+router.post("/login", async (req, res) => {
+  const { email, password } = req.body;
+
+  const payload = {
+    user: {
+      id: 1,
+      email: email
+    }
+  };
+
+  const token = jwt.sign(payload, process.env.SECRET, { expiresIn: "1h" });
+
+  res.json({ token });
+});
+
+export default router;
