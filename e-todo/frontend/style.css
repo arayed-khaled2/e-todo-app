@@ -18,6 +18,11 @@ h1 {
     font-weight: 600;
 }
 
+h2 {
+    color: #1a2a3a;
+    margin-bottom: 15px;
+}
+
 section {
     background: #fff;
     padding: 30px;
@@ -28,12 +33,13 @@ section {
     width: 320px;
 }
 
+/* Formulaires */
 form {
     display: flex;
     flex-direction: column;
 }
 
-input {
+input, select {
     margin: 10px 0;
     padding: 12px;
     border: 1px solid #ccc;
@@ -43,12 +49,13 @@ input {
     font-family: inherit;
 }
 
-input:focus {
+input:focus, select:focus {
     outline: none;
     border-color: #e48aa7;
     box-shadow: 0 0 6px rgba(228, 138, 167, 0.3);
 }
 
+/* Boutons */
 button {
     margin-top: 12px;
     padding: 12px;
@@ -67,6 +74,7 @@ button:hover {
     box-shadow: 0 6px 12px rgba(176, 92, 119, 0.3);
 }
 
+/* Paragraphes et liens */
 p {
     margin-top: 15px;
     font-size: 14px;
@@ -86,4 +94,58 @@ p {
 .forgot button:hover {
     color: #e48aa7;
     text-decoration: underline;
+}
+
+/* Liste des todos */
+#todoList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-width: 500px;
+}
+
+#todoList li {
+    background: #fff;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+#todoList li strong {
+    color: #1a2a3a;
+    font-weight: 600;
+}
+
+#todoList button {
+    margin-top: 8px;
+    margin-right: 6px;
+    font-size: 12px;
+    padding: 6px 10px;
+    background: #e48aa7;
+    border-radius: 4px;
+}
+
+#todoList button:hover {
+    background: #b05c77;
+}
+
+/* Profil */
+#profile {
+    text-align: left;
+    margin: 20px auto;
+    max-width: 400px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+#profile p {
+    margin: 8px 0;
+    font-size: 15px;
 }

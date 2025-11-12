@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Planify - Mes tâches</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Mes tâches</h1>
+
+  <section>
+    <form id="createTodoForm">
+      <input type="text" id="todoTitle" placeholder="Titre" required>
+      <input type="text" id="todoDescription" placeholder="Description" required>
+      <input type="datetime-local" id="todoDueTime" required>
+      <select id="todoStatus">
+        <option value="todo">À faire</option>
+        <option value="in_progress">En cours</option>
+        <option value="done">Terminée</option>
+      </select>
+      <button type="submit">Créer la tâche</button>
+    </form>
+  </section>
+
+  <section>
+    <ul id="todoList"></ul>
+  </section>
+
+  <p>
+    <button id="goProfile">Mon profil</button>
+    <button id="logout">Déconnexion</button>
+  </p>
+
+  <script src="todos.js"></script>
+</body>
+</html>
