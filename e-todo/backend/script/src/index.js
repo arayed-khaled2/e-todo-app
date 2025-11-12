@@ -6,7 +6,6 @@ import cors from 'cors';
 import authRoutes from './routes/auth/auth.js';
 import userRoutes from './routes/user/user.js';
 import todosRoutes from './routes/todos/todos.js';
-
 import notFound from './middleware/notFound.js';
 
 dotenv.config();
