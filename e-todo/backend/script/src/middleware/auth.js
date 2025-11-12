@@ -1,23 +1,20 @@
-import jwt from 'jsonwebtoken';
-import dotenv from 'dotenv';
+import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
 
 dotenv.config();
 
-function auth(req, res, next) {
-  const authHeader = req.header('Authorization');
-  const token = authHeader?.split(' ')[1]; // format: "Bearer <token>"
+export default function auth(req, res, next) {
+  const token = req.header("Authorization")?.split(" ")[1];
 
   if (!token) {
-    return res.status(401).json({ msg: 'Aucun token, accès refusé.' });
+    return res.status(401).json({ msg: "No token, authorization denied" });
   }
 
   try {
     const decoded = jwt.verify(token, process.env.SECRET);
-    req.user = decoded.user;
+    req.user = decoded;
     next();
   } catch (err) {
-    return res.status(401).json({ msg: 'Token invalide.' });
+    return res.status(401).json({ msg: "Token is not valid" });
   }
 }
-
-export default auth;
