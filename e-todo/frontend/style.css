@@ -33,13 +33,13 @@ section {
     width: 320px;
 }
 
-/* Formulaires */
 form {
     display: flex;
     flex-direction: column;
 }
 
-input, select {
+input,
+select {
     margin: 10px 0;
     padding: 12px;
     border: 1px solid #ccc;
@@ -49,13 +49,13 @@ input, select {
     font-family: inherit;
 }
 
-input:focus, select:focus {
+input:focus,
+select:focus {
     outline: none;
     border-color: #e48aa7;
     box-shadow: 0 0 6px rgba(228, 138, 167, 0.3);
 }
 
-/* Boutons */
 button {
     margin-top: 12px;
     padding: 12px;
@@ -74,7 +74,6 @@ button:hover {
     box-shadow: 0 6px 12px rgba(176, 92, 119, 0.3);
 }
 
-/* Paragraphes et liens */
 p {
     margin-top: 15px;
     font-size: 14px;
@@ -96,7 +95,6 @@ p {
     text-decoration: underline;
 }
 
-/* Liste des todos */
 #todoList {
     list-style: none;
     padding: 0;
@@ -111,7 +109,7 @@ p {
     padding: 15px;
     border-radius: 8px;
     border: 1px solid #ddd;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     text-align: left;
 }
 
@@ -133,7 +131,6 @@ p {
     background: #b05c77;
 }
 
-/* Profil */
 #profile {
     text-align: left;
     margin: 20px auto;
@@ -142,7 +139,7 @@ p {
     padding: 20px;
     border-radius: 8px;
     border: 1px solid #ddd;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 #profile p {
