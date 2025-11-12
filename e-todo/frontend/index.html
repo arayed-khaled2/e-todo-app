@@ -3,12 +3,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>PLANIFY - Connexion</title>
+    <title>Planify - Connexion</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1>PLANIFY</h1>
+    <h1>Planify</h1>
 
     <section id="loginSection">
         <h2>Connexion</h2>
@@ -17,8 +17,11 @@
             <input type="password" id="loginPassword" placeholder="Mot de passe" required>
             <button type="submit">Se connecter</button>
         </form>
+        <p class="forgot">
+            <button id="forgotBtn" type="button">Mot de passe oublié ?</button>
+        </p>
         <p>Pas encore de compte ?
-            <button id="showRegisterBtn" type="button">S'inscrire</button>
+            <button id="showRegisterBtn" type="button">S’inscrire</button>
         </p>
     </section>
 
@@ -33,6 +36,17 @@
         </form>
         <p>Déjà inscrit ?
             <button id="showLoginBtn" type="button">Se connecter</button>
+        </p>
+    </section>
+
+    <section id="forgotSection" style="display:none;">
+        <h2>Réinitialiser le mot de passe</h2>
+        <form id="forgotForm">
+            <input type="email" id="forgotEmail" placeholder="Votre email" required>
+            <button type="submit">Envoyer le lien de réinitialisation</button>
+        </form>
+        <p>
+            <button id="backToLoginBtn" type="button">Retour à la connexion</button>
         </p>
     </section>
 
