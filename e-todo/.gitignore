@@ -8,3 +8,5 @@ build/
 
 *.sql
 !e-todo.sql
+
+.
