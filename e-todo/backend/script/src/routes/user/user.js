@@ -10,8 +10,20 @@ router.get('/user', auth, async (req, res, next) => {
   try {
     const userId = req.user.id;
     const [rows] = await pool.query(queries.findById, [userId]);
-    if (!rows.length) return res.status(404).json({ msg: 'Not found' });
-    res.json(rows[0]);
+
+    if (!rows.length) {
+      return res.status(404).json({ msg: 'Utilisateur non trouvé' });
+    }
+
+    const user = rows[0];
+
+    res.json({
+      id: user.id,
+      email: user.email,
+      firstname: user.firstname,
+      name: user.name,
+      created_at: user.created_at
+    });
   } catch (err) {
     next(err);
   }
@@ -31,13 +43,25 @@ router.get('/users/:identifier', auth, async (req, res, next) => {
   try {
     const idOrEmail = req.params.identifier;
     let rows;
+
     if (idOrEmail.includes('@')) {
       [rows] = await pool.query(queries.findByEmail, [idOrEmail]);
     } else {
       [rows] = await pool.query(queries.findById, [idOrEmail]);
     }
-    if (!rows.length) return res.status(404).json({ msg: 'Not found' });
-    res.json(rows[0]);
+
+    if (!rows.length) {
+      return res.status(404).json({ msg: 'Utilisateur non trouvé' });
+    }
+
+    const user = rows[0];
+    res.json({
+      id: user.id,
+      email: user.email,
+      firstname: user.firstname,
+      name: user.name,
+      created_at: user.created_at
+    });
   } catch (err) {
     next(err);
   }
@@ -47,8 +71,9 @@ router.put('/users/:id', auth, async (req, res, next) => {
   try {
     const id = req.params.id;
     const { email, password, firstname, name } = req.body;
+
     if (!email || !password || !firstname || !name) {
-      return res.status(400).json({ msg: 'Bad parameter' });
+      return res.status(400).json({ msg: 'Paramètres manquants' });
     }
 
     const salt = await bcrypt.genSalt(10);
@@ -56,7 +81,19 @@ router.put('/users/:id', auth, async (req, res, next) => {
 
     await pool.query(queries.updateById, [email, hashed, firstname, name, id]);
     const [rows] = await pool.query(queries.findById, [id]);
-    res.json(rows[0]);
+
+    if (!rows.length) {
+      return res.status(404).json({ msg: 'Utilisateur non trouvé' });
+    }
+
+    const user = rows[0];
+    res.json({
+      id: user.id,
+      email: user.email,
+      firstname: user.firstname,
+      name: user.name,
+      created_at: user.created_at
+    });
   } catch (err) {
     next(err);
   }
@@ -66,8 +103,12 @@ router.delete('/users/:id', auth, async (req, res, next) => {
   try {
     const id = req.params.id;
     const [result] = await pool.query(queries.deleteById, [id]);
-    if (!result.affectedRows) return res.status(404).json({ msg: 'Not found' });
-    res.json({ msg: `Successfully deleted record number: ${id}` });
+
+    if (!result.affectedRows) {
+      return res.status(404).json({ msg: 'Utilisateur non trouvé' });
+    }
+
+    res.json({ msg: `Utilisateur ${id} supprimé avec succès` });
   } catch (err) {
     next(err);
   }
