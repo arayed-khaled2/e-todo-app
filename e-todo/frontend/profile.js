@@ -41,7 +41,6 @@ async function loadProfile() {
     window.location.href = "index.html";
   }
 }
-
 document.getElementById("logout").addEventListener("click", () => {
   localStorage.removeItem("token");
   window.location.href = "index.html";
@@ -54,3 +53,5 @@ document.getElementById("goTodos").addEventListener("click", () => {
 window.addEventListener("DOMContentLoaded", async () => {
   if (await requireAuth()) loadProfile();
 });
+
+// khaled
