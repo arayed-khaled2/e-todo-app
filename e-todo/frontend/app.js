@@ -3,6 +3,7 @@ const API_URL = "http://localhost:3000/api";
 window.addEventListener("DOMContentLoaded", () => {
   let token = localStorage.getItem("token") || null;
 
+  // Helpers
   function setToken(t) {
     token = t;
     localStorage.setItem("token", t);
@@ -23,11 +24,13 @@ window.addEventListener("DOMContentLoaded", () => {
     window.location.href = "todos.html";
   }
 
+  // Navigation entre sections
   document.getElementById("showRegisterBtn").addEventListener("click", () => show("registerSection"));
   document.getElementById("showLoginBtn").addEventListener("click", () => show("loginSection"));
   document.getElementById("forgotBtn").addEventListener("click", () => show("forgotSection"));
   document.getElementById("backToLoginBtn").addEventListener("click", () => show("loginSection"));
 
+  // Connexion
   document.getElementById("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = document.getElementById("loginEmail").value.trim();
@@ -58,6 +61,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Inscription
   document.getElementById("registerForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const firstname = document.getElementById("registerFirstname").value.trim();
@@ -78,6 +82,7 @@ window.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      // La plupart des backends renvoient un msg, pas un token à l’inscription
       alert("Inscription réussie ! Connecte-toi.");
       show("loginSection");
     } catch {
@@ -85,6 +90,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Mot de passe oublié
   document.getElementById("forgotForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = document.getElementById("forgotEmail").value.trim();
@@ -105,6 +111,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Au chargement : si déjà connecté, aller directement aux todos
   if (token) {
     toTodos();
   } else {
