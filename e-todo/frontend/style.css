@@ -1,46 +1,86 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     background: #f8e1e7;
     color: #333;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 0;
     min-height: 100vh;
-}
-
-h1 {
-    margin-top: 40px;
-    font-size: 32px;
-    color: #1a2a3a;
-    font-weight: 600;
-}
-
-h2 {
-    color: #1a2a3a;
-    margin-bottom: 15px;
-}
-
-section {
-    background: #fff;
-    padding: 30px;
-    margin: 20px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    width: 320px;
-}
-
-form {
     display: flex;
     flex-direction: column;
 }
 
-input,
-select {
-    margin: 10px 0;
+header {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1a2a3a;
+}
+
+header nav button {
+    background: #e48aa7;
+    border: none;
+    padding: 0.5rem 1rem;
+    margin-left: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+header nav button:hover {
+    background: #b05c77;
+}
+
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+#createTodoForm {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#createTodoForm label {
+    font-weight: 600;
+    color: #1a2a3a;
+    margin-bottom: 4px;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row>div {
+    flex: 1;
+}
+
+#createTodoForm input,
+#createTodoForm textarea,
+#createTodoForm select {
     padding: 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -49,73 +89,53 @@ select {
     font-family: inherit;
 }
 
-input:focus,
-select:focus {
+#createTodoForm input:focus,
+#createTodoForm textarea:focus,
+#createTodoForm select:focus {
     outline: none;
     border-color: #e48aa7;
     box-shadow: 0 0 6px rgba(228, 138, 167, 0.3);
 }
 
-button {
-    margin-top: 12px;
-    padding: 12px;
+#createTodoForm button {
     background: #e48aa7;
-    color: #fff;
-    font-weight: 600;
     border: none;
+    padding: 12px;
     border-radius: 6px;
     cursor: pointer;
-    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    color: #fff;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
 }
 
-button:hover {
+#createTodoForm button:hover {
     background: #b05c77;
     transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 6px 12px rgba(176, 92, 119, 0.3);
-}
-
-p {
-    margin-top: 15px;
-    font-size: 14px;
-    color: #555;
-    text-align: center;
-}
-
-.forgot button {
-    background: transparent;
-    border: none;
-    color: #b05c77;
-    font-size: 14px;
-    cursor: pointer;
-    transition: color 0.2s ease;
-}
-
-.forgot button:hover {
-    color: #e48aa7;
-    text-decoration: underline;
 }
 
 #todoList {
     list-style: none;
+    display: grid;
+    gap: 1rem;
     padding: 0;
     margin: 0;
-    width: 100%;
-    max-width: 500px;
 }
 
 #todoList li {
     background: #fff;
-    margin: 10px 0;
     padding: 15px;
     border-radius: 8px;
     border: 1px solid #ddd;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
 #todoList li strong {
     color: #1a2a3a;
     font-weight: 600;
+    font-size: 1.2rem;
 }
 
 #todoList button {
@@ -124,11 +144,24 @@ p {
     font-size: 12px;
     padding: 6px 10px;
     background: #e48aa7;
+    border: none;
     border-radius: 4px;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 600;
+    transition: background 0.3s ease;
 }
 
 #todoList button:hover {
     background: #b05c77;
+}
+
+#todoList button.deleteBtn {
+    background: #f44336;
+}
+
+#todoList button.deleteBtn:hover {
+    background: #d32f2f;
 }
 
 #profile {
