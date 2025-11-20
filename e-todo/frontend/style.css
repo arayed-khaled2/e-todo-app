@@ -4,12 +4,33 @@
 
 body {
   font-family: 'Inter', sans-serif;
-  background: #f8e1e7;
+  background: linear-gradient(-45deg, #f8e1e7, #e48aa7, #b05c77, #f8e1e7);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
   color: #333;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.particle {
+    position:absolute;
+    border-radius:50%;
+    background:#ff0073;
+    animation:move 12s linear infinite;
+}
+
+@keyframes move {
+    0% {transform:translateY(0) scale(1);opacity:0.6;}
+    50% {opacity:1;}
+    100% {transform:translateY(-100vh) scale(0.5);opacity:0;}
 }
 
 h1 {
