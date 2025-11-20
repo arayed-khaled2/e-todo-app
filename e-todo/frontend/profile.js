@@ -3,6 +3,7 @@ const API_URL = "http://localhost:3000/api";
 function getToken() {
   return localStorage.getItem("token");
 }
+
 function authHeaders() {
   const token = getToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
@@ -17,14 +18,22 @@ async function requireAuth() {
 }
 
 async function loadProfile() {
-  const res = await fetch(`${API_URL}/user`, { headers: authHeaders() });
+  const res = await fetch(`${API_URL}/user/user`, { headers: authHeaders() });
   const user = await res.json();
+  const createdDate = new Date(user.created_at);
+  const formattedDate = createdDate.toLocaleString("fr-FR", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
   const el = document.getElementById("profile");
   el.innerHTML = `
     <p>Email: ${user.email}</p>
     <p>Prénom: ${user.firstname}</p>
     <p>Nom: ${user.name}</p>
-    <p>Créé le: ${user.created_at}</p>
+    <p>Créé le: ${formattedDate}</p>
   `;
 }
 
