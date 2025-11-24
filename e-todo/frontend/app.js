@@ -73,7 +73,7 @@ window.addEventListener("DOMContentLoaded", () => {
   document.getElementById("registerForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const firstname = document.getElementById("registerFirstname").value.trim();
-    const name = document.getElementById("registerName").value.trim(); // 🔑 backend attend "name"
+    const name = document.getElementById("registerName").value.trim();
     const email = document.getElementById("registerEmail").value.trim();
     const password = document.getElementById("registerPassword").value.trim();
 
@@ -81,7 +81,7 @@ window.addEventListener("DOMContentLoaded", () => {
       const res = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ firstname, name, email, password }) // 🔑 cohérent avec backend
+        body: JSON.stringify({ firstname, name, email, password })
       });
       const data = await res.json();
 
