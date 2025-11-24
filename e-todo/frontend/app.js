@@ -78,7 +78,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const password = document.getElementById("registerPassword").value.trim();
 
     try {
-      const res = await fetch(`${API_URL}/register`, {
+      const res = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ firstname, name, email, password })
@@ -86,7 +86,7 @@ window.addEventListener("DOMContentLoaded", () => {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data.msg || "Erreur d’inscription");
+        alert(data.msg || "Erreur d'inscription");
         return;
       }
 
@@ -102,14 +102,14 @@ window.addEventListener("DOMContentLoaded", () => {
     const email = document.getElementById("forgotEmail").value.trim();
 
     try {
-      const res = await fetch(`${API_URL}/forgot-password`, {
+      const res = await fetch(`${API_URL}/auth/forgot-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email })
       });
       const data = await res.json();
 
-      alert(data.msg || "Si l’email existe, un lien de réinitialisation a été envoyé.");
+      alert(data.msg || "Si l'email existe, un lien de réinitialisation a été envoyé.");
       show("loginSection");
     } catch {
       alert("Erreur serveur");
