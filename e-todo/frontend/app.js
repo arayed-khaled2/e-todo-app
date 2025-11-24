@@ -1,16 +1,16 @@
 const API_URL = "http://localhost:3000/api";
 
 for (let i = 0; i < 60; i++) {
-    const p = document.createElement('div');
-    p.classList.add('particle');
-    const s = Math.random() * 3 + 1;
-    p.style.width = s + 'px';
-    p.style.height = s + 'px';
-    p.style.left = Math.random() * 100 + '%';
-    p.style.top = Math.random() * 100 + '%';
-    p.style.animationDelay = Math.random() * 10 + 's';
-    document.body.appendChild(p);
-  }
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  const s = Math.random() * 3 + 1;
+  p.style.width = s + 'px';
+  p.style.height = s + 'px';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.top = Math.random() * 100 + '%';
+  p.style.animationDelay = Math.random() * 10 + 's';
+  document.body.appendChild(p);
+}
 
 window.addEventListener("DOMContentLoaded", () => {
   let token = localStorage.getItem("token") || null;
@@ -46,7 +46,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const password = document.getElementById("loginPassword").value.trim();
 
     try {
-      const res = await fetch(`${API_URL}/login`, {
+      const res = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password })
