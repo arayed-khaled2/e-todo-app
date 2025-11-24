@@ -1,8 +1,12 @@
-const API_URL = "http://localhost:3000/api";
+const API_URL =
+  window.location.hostname === "localhost"
+    ? "http://localhost:3000/api"
+    : "http://backend:3000/api";
 
 function getToken() {
   return localStorage.getItem("token");
 }
+
 function authHeaders() {
   const token = getToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
@@ -17,8 +21,11 @@ async function requireAuth() {
 }
 
 async function loadTodos() {
-  const res = await fetch(`${API_URL}/user/todos`, { headers: authHeaders() });
-  const todos = await res.json();
+  const res = await fetch(`${API_URL}/todos`, { headers: authHeaders() });
+  const data = await res.json();
+
+  const todos = Array.isArray(data) ? data : [data];
+
   const list = document.getElementById("todoList");
   list.innerHTML = "";
 
@@ -65,13 +72,10 @@ document.getElementById("createTodoForm").addEventListener("submit", async (e) =
   const due_time = document.getElementById("todoDueTime").value;
   const status = document.getElementById("todoStatus").value;
 
-  const resUser = await fetch(`${API_URL}/user`, { headers: authHeaders() });
-  const user = await resUser.json();
-
   const res = await fetch(`${API_URL}/todos`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...authHeaders() },
-    body: JSON.stringify({ title, description, due_time, status, user_id: user.id })
+    body: JSON.stringify({ title, description, due_time, status })
   });
 
   if (res.ok) {

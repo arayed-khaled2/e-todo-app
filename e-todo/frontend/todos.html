@@ -22,48 +22,16 @@
       <label for="todoDescription">Description</label>
       <textarea id="todoDescription" placeholder="Détails de la tâche" required></textarea>
 
-      <div class="form-row">
-        <div>
-          <label for="todoDueDate">Date d'échéance</label>
-          <input type="date" id="todoDueDate" required>
-        </div>
-        <div>
-          <label for="todoDueHour">Heure</label>
-          <input type="time" id="todoDueHour" required>
-        </div>
-      </div>
+      <label for="todoDueTime">Échéance</label>
+      <input type="datetime-local" id="todoDueTime" required>
 
-      <div class="form-row">
-        <div>
-          <label for="todoStatus">Statut</label>
-          <select id="todoStatus">
-            <option value="todo">À faire</option>
-            <option value="in progress">En cours</option>
-            <option value="done">Terminée</option>
-          </select>
-        </div>
-        <div>
-          <label for="todoPriority">Priorité</label>
-          <select id="todoPriority">
-            <option value="low">Basse</option>
-            <option value="normal">Normale</option>
-            <option value="high">Haute</option>
-          </select>
-        </div>
-      </div>
-
-      <label for="todoTags">Tags</label>
-      <input type="text" id="todoTags" placeholder="Ex: travail, perso">
-
-      <label for="todoFile">Pièce jointe</label>
-      <input type="file" id="todoFile">
-
-      <div class="form-options">
-        <label>
-          <input type="checkbox" id="todoReminder">
-          Me rappeler par notification
-        </label>
-      </div>
+      <label for="todoStatus">Statut</label>
+      <select id="todoStatus">
+        <option value="not started">Non commencé</option>
+        <option value="todo">À faire</option>
+        <option value="in progress">En cours</option>
+        <option value="done">Terminée</option>
+      </select>
 
       <button type="submit">Créer la tâche</button>
     </form>
