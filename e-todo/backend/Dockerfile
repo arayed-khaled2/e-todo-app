@@ -2,8 +2,12 @@ FROM node:18
 
 WORKDIR /app
 
-COPY . .
+COPY package*.json ./
 
 RUN npm install
 
-CMD ["node", "script/src/index.js"]
+COPY script ./script
+
+EXPOSE 3000
+
+CMD ["npm", "start"]
