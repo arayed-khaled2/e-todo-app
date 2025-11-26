@@ -7,6 +7,8 @@ import authRoutes from './routes/auth/auth.js';
 import userRoutes from './routes/user/user.js';
 import todosRoutes from './routes/todos/todos.js';
 import dashboardRoutes from "./routes/dashboard/dashboard.js";
+import forgotPasswordRoutes from "./routes/auth/forgot-password.js";
+import resetPasswordRoutes from "./routes/auth/reset-password.js";
 import notFound from './middleware/notFound.js';
 import auth from './middleware/auth.js';
 
@@ -20,6 +22,8 @@ app.use(express.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 app.use('/api/auth', authRoutes);
+app.use("/api/auth/forgot-password", forgotPasswordRoutes);
+app.use("/api/auth/reset-password", resetPasswordRoutes);
 app.use('/api/user', auth, userRoutes);
 app.use('/api/todos', auth, todosRoutes);
 app.use('/api/dashboard', auth, dashboardRoutes);

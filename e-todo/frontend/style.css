@@ -1,6 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 body {
   font-family: 'Inter', sans-serif;
@@ -15,22 +19,40 @@ body {
 }
 
 @keyframes gradientBG {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .particle {
-    position:absolute;
-    border-radius:50%;
-    background:#ff0073;
-    animation:move 12s linear infinite;
+  position: absolute;
+  border-radius: 50%;
+  background: #ff0073;
+  animation: move 12s linear infinite;
 }
 
 @keyframes move {
-    0% {transform:translateY(0) scale(1);opacity:0.6;}
-    50% {opacity:1;}
-    100% {transform:translateY(-100vh) scale(0.5);opacity:0;}
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-100vh) scale(0.5);
+    opacity: 0;
+  }
 }
 
 h1 {
@@ -41,7 +63,7 @@ h1 {
 }
 
 header {
-  background: rgba(0,0,0,0.05);
+  background: rgba(0, 0, 0, 0.05);
   padding: 1rem 2rem;
   display: flex;
   justify-content: space-between;
@@ -84,7 +106,7 @@ main {
   background: #fff;
   padding: 1.5rem;
   border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -101,7 +123,7 @@ main {
   gap: 1rem;
 }
 
-.form-row > div {
+.form-row>div {
   flex: 1;
 }
 
@@ -153,7 +175,7 @@ main {
   padding: 15px;
   border-radius: 8px;
   border: 1px solid #ddd;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -281,6 +303,90 @@ main {
   text-decoration: underline;
 }
 
+#resetSection {
+  background: #fff;
+  padding: 30px;
+  margin: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  width: 350px;
+  text-align: center;
+}
+
+#resetSection h2 {
+  color: #1a2a3a;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+#resetForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#resetForm input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fafafa;
+  color: #333;
+  font-family: inherit;
+}
+
+#resetForm input:focus {
+  outline: none;
+  border-color: #e48aa7;
+  box-shadow: 0 0 6px rgba(228, 138, 167, 0.3);
+}
+
+#resetForm button[type="submit"] {
+  margin-top: 4px;
+  padding: 12px;
+  background: #e48aa7;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#resetForm button[type="submit"]:hover {
+  background: #b05c77;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 12px rgba(176, 92, 119, 0.3);
+}
+
+/* --- Messages visuels --- */
+.msg {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.msg.success {
+  color: #2e7d32;
+  background: #e0f2f1;
+  border: 1px solid #81c784;
+}
+
+.msg.error {
+  color: #c62828;
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+}
+
+.msg.info {
+  color: #1565c0;
+  background: #e3f2fd;
+  border: 1px solid #90caf9;
+}
+
 p {
   margin-top: 12px;
   font-size: 14px;
@@ -296,7 +402,7 @@ p {
   padding: 30px;
   border-radius: 10px;
   border: 1px solid #ddd;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 #profile h2 {
@@ -330,6 +436,7 @@ p {
 }
 
 @media (max-width: 420px) {
+
   #loginSection,
   #registerSection,
   #forgotSection {

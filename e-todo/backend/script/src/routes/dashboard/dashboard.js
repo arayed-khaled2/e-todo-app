@@ -1,11 +1,10 @@
-import express from 'express';
-import pool from '../../config/db.js';
-import auth from '../../middleware/auth.js';
-import queries from './dashboard.query.js';
+import express from "express";
+import pool from "../../config/db.js";
+import auth from "../../middleware/auth.js";
 
 const router = express.Router();
 
-router.get("/user/todos", auth, async (req, res, next) => {
+router.get("/todos", auth, async (req, res, next) => {
   try {
     const userId = req.user.id;
     const [rows] = await pool.query(
@@ -23,16 +22,22 @@ router.post("/todos", auth, async (req, res, next) => {
     const { title, description, due_time, status } = req.body;
     const userId = req.user.id;
 
-    if (!title || !description || !due_time || !status) {
-      return res.status(400).json({ msg: "Paramètres manquants" });
+    if (!title) {
+      return res.status(400).json({ msg: "Titre requis" });
     }
 
     const [result] = await pool.query(
       "INSERT INTO todo (title, description, due_time, status, user_id) VALUES (?, ?, ?, ?, ?)",
-      [title, description, due_time, status, userId]
+      [title, description || null, due_time || null, status || "pending", userId]
     );
 
-    res.json({ id: result.insertId, msg: "Todo créée avec succès" });
+    res.json({
+      id: result.insertId,
+      title,
+      description,
+      due_time,
+      status: status || "pending",
+    });
   } catch (err) {
     next(err);
   }

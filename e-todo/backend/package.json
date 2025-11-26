@@ -5,22 +5,29 @@
     "main": "src/index.js",
     "type": "module",
     "scripts": {
-      "start": "node src/index.js",
-      "dev": "nodemon src/index.js"
+        "start": "node src/index.js",
+        "dev": "nodemon src/index.js"
     },
-    "keywords": ["todo", "api", "nodejs", "mysql", "express"],
+    "keywords": [
+        "todo",
+        "api",
+        "nodejs",
+        "mysql",
+        "express"
+    ],
     "author": "TonNom",
     "license": "MIT",
     "dependencies": {
-      "bcryptjs": "^2.4.3",
-      "body-parser": "^1.20.2",
-      "dotenv": "^16.3.1",
-      "express": "^4.18.2",
-      "jsonwebtoken": "^9.0.1",
-      "mysql2": "^3.6.0",
-      "cors": "^2.8.5"
+        "bcryptjs": "^2.4.3",
+        "body-parser": "^1.20.2",
+        "cors": "^2.8.5",
+        "dotenv": "^16.3.1",
+        "express": "^4.18.2",
+        "jsonwebtoken": "^9.0.1",
+        "mysql2": "^3.6.0",
+        "nodemailer": "^7.0.11"
     },
     "devDependencies": {
-      "nodemon": "^3.0.2"
+        "nodemon": "^3.0.2"
     }
-  }
+}
