@@ -14,7 +14,8 @@ for (let i = 0; i < 60; i++) {
 
 window.addEventListener("DOMContentLoaded", () => {
   let token = localStorage.getItem("token") || null;
-   function setToken(t) {
+
+  function setToken(t) {
     token = t;
     localStorage.setItem("token", t);
   }
@@ -46,28 +47,11 @@ window.addEventListener("DOMContentLoaded", () => {
     msgBox.style.color = type === "error" ? "red" : "green";
   }
 
-<<<<<<< HEAD
   const showRegisterBtn = document.getElementById("showRegisterBtn");
   if (showRegisterBtn) showRegisterBtn.addEventListener("click", () => show("registerSection"));
 
   const showLoginBtn = document.getElementById("showLoginBtn");
   if (showLoginBtn) showLoginBtn.addEventListener("click", () => show("loginSection"));
-=======
-  document.getElementById("registerForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const firstname = document.getElementById("registerFirstname").value.trim();
-    const name = document.getElementById("registerName").value.trim();
-    const email = document.getElementById("registerEmail").value.trim();
-    const password = document.getElementById("registerPassword").value.trim();
-
-    try {
-      const res = await fetch(`${API_URL}/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ firstname, name, email, password })
-      });
-      const data = await res.json();
->>>>>>> e36840b (add dark mode)
 
   const forgotBtn = document.getElementById("forgotBtn");
   if (forgotBtn) forgotBtn.addEventListener("click", () => show("forgotSection"));

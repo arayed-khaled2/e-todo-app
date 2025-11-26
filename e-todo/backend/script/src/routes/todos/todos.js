@@ -1,107 +1,70 @@
-import express from "express";
-import db from "../../config/db.js";
+import express from 'express';
+import auth from '../../middleware/auth.js';
+import pool from '../../config/db.js';
+import queries from './todos.query.js';
 
 const router = express.Router();
 
-router.get("/", async (req, res) => {
+router.get('/', auth, async (req, res, next) => {
   try {
-    const userId = req.user.id;
-    const [todos] = await db.query(
-      "SELECT * FROM todos WHERE user_id = ?",
-      [userId]
-    );
-
-    res.json(todos);
+    const [rows] = await pool.query(queries.findAllByUser, [req.user.id]);
+    res.json(rows);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ msg: "Internal server error" });
+    next(err);
   }
 });
 
-router.get("/:id", async (req, res) => {
+router.get('/:id', auth, async (req, res, next) => {
   try {
-    const userId = req.user.id;
-    const id = req.params.id;
-
-    const [rows] = await db.query(
-      "SELECT * FROM todos WHERE id = ? AND user_id = ?",
-      [id, userId]
-    );
-
-    if (rows.length === 0) return res.status(404).json({ msg: "Todo not found" });
-
+    const [rows] = await pool.query(queries.findByIdAndUser, [req.params.id, req.user.id]);
+    if (!rows.length) return res.status(404).json({ msg: 'Not found' });
     res.json(rows[0]);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ msg: "Internal server error" });
+    next(err);
   }
 });
 
-router.post("/", async (req, res) => {
+router.post('/', auth, async (req, res, next) => {
   try {
-    const userId = req.user.id;
+    const { title, description, due_time, status = 'todo' } = req.body;
+    const user_id = req.user.id;
+
+    if (!title || !description || !due_time) {
+      return res.status(400).json({ msg: 'Bad parameter' });
+    }
+
+    const [result] = await pool.query(queries.create, [title, description, due_time, status, user_id]);
+    const [rows] = await pool.query(queries.findByIdAndUser, [result.insertId, user_id]);
+    res.status(201).json(rows[0]);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.put('/:id', auth, async (req, res, next) => {
+  try {
     const { title, description, due_time, status } = req.body;
+    const user_id = req.user.id;
 
-    if (!title || !description || !due_time)
-      return res.status(400).json({ msg: "Missing fields" });
+    if (!title || !description || !due_time || !status) {
+      return res.status(400).json({ msg: 'Bad parameter' });
+    }
 
-    const [result] = await db.query(
-      "INSERT INTO todos (title, description, due_time, status, user_id) VALUES (?, ?, ?, ?, ?)",
-      [title, description, due_time, status, userId]
-    );
-
-    res.status(201).json({ id: result.insertId, title, description, due_time, status });
+    await pool.query(queries.updateByIdAndUser, [title, description, due_time, status, user_id, req.params.id]);
+    const [rows] = await pool.query(queries.findByIdAndUser, [req.params.id, user_id]);
+    res.json(rows[0]);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ msg: "Internal server error" });
+    next(err);
   }
 });
 
-router.put("/:id", async (req, res) => {
+router.delete('/:id', auth, async (req, res, next) => {
   try {
-    const userId = req.user.id;
-    const id = req.params.id;
-    const { title, description, due_time, status } = req.body;
-
-    const [result] = await db.query(
-      `
-      UPDATE todos
-      SET title = COALESCE(?, title),
-          description = COALESCE(?, description),
-          due_time = COALESCE(?, due_time),
-          status = COALESCE(?, status)
-      WHERE id = ? AND user_id = ?
-    `,
-      [title, description, due_time, status, id, userId]
-    );
-
-    if (result.affectedRows === 0)
-      return res.status(404).json({ msg: "Todo not found" });
-
-    res.json({ msg: "Updated" });
+    const [result] = await pool.query(queries.deleteByIdAndUser, [req.params.id, req.user.id]);
+    if (!result.affectedRows) return res.status(404).json({ msg: 'Not found' });
+    res.json({ msg: `Successfully deleted record number: ${req.params.id}` });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ msg: "Internal server error" });
-  }
-});
-
-router.delete("/:id", async (req, res) => {
-  try {
-    const userId = req.user.id;
-    const id = req.params.id;
-
-    const [result] = await db.query(
-      "DELETE FROM todos WHERE id = ? AND user_id = ?",
-      [id, userId]
-    );
-
-    if (result.affectedRows === 0)
-      return res.status(404).json({ msg: "Todo not found" });
-
-    res.json({ msg: "Deleted" });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ msg: "Internal server error" });
+    next(err);
   }
 });
 
