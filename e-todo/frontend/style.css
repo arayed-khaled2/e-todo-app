@@ -6,9 +6,32 @@
   box-sizing: border-box;
 }
 
+:root {
+  --primary-color: #e48aa7;
+  --primary-hover: #b05c77;
+  --background-color: #fff;
+  --text-color: #333;
+  --input-bg: #fafafa;
+  --input-border: #ccc;
+  --header-bg: rgba(0,0,0,0.05);
+
+  --bg-anim: linear-gradient(-45deg, #f8e1e7, #e48aa7, #b05c77, #f8e1e7);
+}
+
+
+body.dark {
+  --text-color: #eee;
+  --input-bg: #333;
+  --input-border: #555;
+  --header-bg: rgba(0,0,0,0.3);
+
+  --bg-anim: linear-gradient(-45deg, #0f0f0f, #1a1a1a, #000000, #1a1a1a);
+}
+
+
 body {
   font-family: 'Inter', sans-serif;
-  background: linear-gradient(-45deg, #f8e1e7, #e48aa7, #b05c77, #f8e1e7);
+  background: var(--bg-anim);
   background-size: 400% 400%;
   animation: gradientBG 15s ease infinite;
   color: #333;
