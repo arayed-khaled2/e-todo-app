@@ -28,26 +28,55 @@ async function loadTodos() {
 
   const list = document.getElementById("todoList");
   list.innerHTML = "";
+  if (todos.length === 0) {
+    const emptyMessage = document.createElement('li');
+    emptyMessage.textContent = "Aucune tâche pour le moment. Créez-en une!";
+    emptyMessage.style.textAlign = 'center';
+    emptyMessage.style.fontStyle = 'italic';
+    emptyMessage.style.color = '#7f8c8d';
+    list.appendChild(emptyMessage);
+    return;
+  }
 
   todos.forEach((t) => {
     const li = document.createElement("li");
+    li.dataset.id = t.id;
+
+    if (t.status === 'done') {
+      li.classList.add('completed');
+    }
+
     li.innerHTML = `
-      <strong>${t.title}</strong> — ${t.status}<br/>
-      ${t.description}<br/>
-      Échéance: ${t.due_time}<br/>
-      <button data-id="${t.id}" class="doneBtn">Marquer terminée</button>
-      <button data-id="${t.id}" class="deleteBtn">Supprimer</button>
+      <input type="checkbox" class="todo-checkbox" ${t.status === 'done' ? 'checked' : ''} aria-label="Marquer la tâche '${t.title}' comme terminée">
+      <div class="todo-content">
+          <h3>${t.title}</h3>
+          <p>${t.description}</p>
+          <div class="todo-meta">
+              Échéance: ${new Date(t.due_time).toLocaleString()} | Statut: ${t.status}
+          </div>
+      </div>
+      <div class="todo-actions">
+          <button data-id="${t.id}" class="deleteBtn" aria-label="Supprimer la tâche '${t.title}'">Supprimer</button>
+      </div>
     `;
     list.appendChild(li);
   });
 
-  document.querySelectorAll(".doneBtn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const id = btn.getAttribute("data-id");
+  document.querySelectorAll(".todo-checkbox").forEach((checkbox) => {
+    checkbox.addEventListener("change", async (event) => {
+      const li = event.target.closest('li');
+      const id = event.target.closest('li').dataset.id;
+      const newStatus = event.target.checked ? "done" : "todo";
+      if (newStatus === "done") {
+        li.classList.add('done');
+      } else {
+        li.classList.remove('done');
+      }
+
       const res = await fetch(`${API_URL}/todos/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json", ...authHeaders() },
-        body: JSON.stringify({ status: "done" })
+        body: JSON.stringify({ status: newStatus })
       });
       if (res.ok) loadTodos();
     });

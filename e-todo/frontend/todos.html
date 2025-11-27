@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <title>Planify - Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <header>
     <h1>Planify Dashboard</h1>
@@ -15,30 +17,38 @@
   </header>
 
   <main>
-    <form id="createTodoForm">
-      <label for="todoTitle">Titre</label>
-      <input type="text" id="todoTitle" placeholder="Titre de la tâche" required>
+    <div id="left-col">
+      <form id="createTodoForm">
+        <h2>Créer une nouvelle tâche</h2>
+        <label for="todoTitle">Titre</label>
+        <input type="text" id="todoTitle" required>
 
-      <label for="todoDescription">Description</label>
-      <textarea id="todoDescription" placeholder="Détails de la tâche" required></textarea>
+        <label for="todoDescription">Description</label>
+        <textarea id="todoDescription" required></textarea>
 
-      <label for="todoDueTime">Échéance</label>
-      <input type="datetime-local" id="todoDueTime" required>
+        <label for="todoDueTime">Échéance</label>
+        <input type="datetime-local" id="todoDueTime" required>
 
-      <label for="todoStatus">Statut</label>
-      <select id="todoStatus">
-        <option value="not started">Non commencé</option>
-        <option value="todo">À faire</option>
-        <option value="in progress">En cours</option>
-        <option value="done">Terminée</option>
-      </select>
+        <label for="todoStatus">Statut initial</label>
+        <select id="todoStatus">
+          <option value="not started">Non commencé</option>
+          <option value="todo">À faire</option>
+          <option value="in progress">En cours</option>
+          <option value="done">Terminée</option>
+        </select>
 
-      <button type="submit">Créer la tâche</button>
-    </form>
+        <button type="submit">Créer la tâche</button>
+      </form>
+    </div>
 
-    <ul id="todoList"></ul>
+    <div id="right-col">
+      <h2> Mes Tâches</h2>
+      <ul id="todoList">
+      </ul>
+    <div>
   </main>
 
   <script src="todos.js"></script>
 </body>
+
 </html>

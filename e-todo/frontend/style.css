@@ -359,7 +359,6 @@ main {
   box-shadow: 0 6px 12px rgba(176, 92, 119, 0.3);
 }
 
-/* --- Messages visuels --- */
 .msg {
   margin-top: 10px;
   font-size: 14px;
@@ -449,7 +448,123 @@ p {
     margin-top: 28px;
   }
 
-  main {
-    grid-template-columns: 1fr;
-  }
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  width: 100%;
+}
+}
+
+#right-col {
+  justify-self: end;
+  width: 100%;
+}
+
+#todoList {
+  text-align: left;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 100%; 
+  margin: 0; 
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+#todoList li {
+  width: 100%; 
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  border: 3px solid #ffe4f1;
+  background-color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+#todoList li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+#todoList li .todo-checkbox {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: #e48aa7;
+  margin-top: 5px; 
+}
+
+#todoList li .todo-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#todoList li .todo-content h3 {
+  font-size: 1.2rem; 
+  font-weight: 600;
+  color: #1a2a3a;
+  margin: 0;
+  text-align: left;
+}
+
+#todoList li .todo-content p {
+  font-size: 1rem; 
+  color: #555;
+  margin: 0;
+  text-align: left;
+}
+
+#todoList li .todo-meta {
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+#todoList li .todo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#todoList li.done {
+  background-color: #d4edda;
+  color: #155724;
+  text-decoration: line-through;
+  opacity: 0.9;
+  border-color: darkgreen
+}
+
+#todoList button.deleteBtn {
+  background: #f44336;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.3s ease;
+}
+
+#todoList button.deleteBtn:hover {
+  background: #d32f2f;
+}
+
+#right-col > h2 {
+  text-align: center;
+  font-weight: 700;
+  color: #1a2a3a;
+  padding-bottom: 5%;
 }
