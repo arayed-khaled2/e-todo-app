@@ -20,20 +20,29 @@ async function requireAuth() {
   return true;
 }
 
+function translateStatus(status) {
+  const map = {
+    "not started": "Non commencé",
+    "todo": "À faire",
+    "in progress": "En cours",
+    "done": "Terminée"
+  };
+  return map[status] || status;
+}
+
 async function loadTodos() {
   const res = await fetch(`${API_URL}/todos`, { headers: authHeaders() });
   const data = await res.json();
-
   const todos = Array.isArray(data) ? data : [data];
-
   const list = document.getElementById("todoList");
   list.innerHTML = "";
+
   if (todos.length === 0) {
-    const emptyMessage = document.createElement('li');
-    emptyMessage.textContent = "Aucune tâche pour le moment. Créez-en une!";
-    emptyMessage.style.textAlign = 'center';
-    emptyMessage.style.fontStyle = 'italic';
-    emptyMessage.style.color = '#7f8c8d';
+    const emptyMessage = document.createElement("li");
+    emptyMessage.textContent = "Aucune tâche pour le moment. Créez-en une !";
+    emptyMessage.style.textAlign = "center";
+    emptyMessage.style.fontStyle = "italic";
+    emptyMessage.style.color = "#7f8c8d";
     list.appendChild(emptyMessage);
     return;
   }
@@ -41,18 +50,21 @@ async function loadTodos() {
   todos.forEach((t) => {
     const li = document.createElement("li");
     li.dataset.id = t.id;
+    li.dataset.dueTime = t.due_time;
 
-    if (t.status === 'done') {
-      li.classList.add('completed');
+    if (t.status === "done") {
+      li.classList.add("done");
     }
 
+    const due = new Date(t.due_time).toLocaleString("fr-FR");
+
     li.innerHTML = `
-      <input type="checkbox" class="todo-checkbox" ${t.status === 'done' ? 'checked' : ''} aria-label="Marquer la tâche '${t.title}' comme terminée">
+      <input type="checkbox" class="todo-checkbox" ${t.status === "done" ? "checked" : ""} aria-label="Marquer la tâche '${t.title}' comme terminée">
       <div class="todo-content">
           <h3>${t.title}</h3>
-          <p>${t.description}</p>
+          <p>${t.description || ""}</p>
           <div class="todo-meta">
-              Échéance: ${new Date(t.due_time).toLocaleString()} | Statut: ${t.status}
+              📅 Échéance: ${due} | 📌 Statut: ${translateStatus(t.status)}
           </div>
       </div>
       <div class="todo-actions">
@@ -64,21 +76,20 @@ async function loadTodos() {
 
   document.querySelectorAll(".todo-checkbox").forEach((checkbox) => {
     checkbox.addEventListener("change", async (event) => {
-      const li = event.target.closest('li');
-      const id = event.target.closest('li').dataset.id;
+      const li = event.target.closest("li");
+      const id = li.dataset.id;
       const newStatus = event.target.checked ? "done" : "todo";
-      if (newStatus === "done") {
-        li.classList.add('done');
-      } else {
-        li.classList.remove('done');
-      }
+      li.classList.toggle("done", newStatus === "done");
 
       const res = await fetch(`${API_URL}/todos/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({ status: newStatus })
       });
-      if (res.ok) loadTodos();
+
+      if (res.ok) {
+        loadTodos();
+      }
     });
   });
 
